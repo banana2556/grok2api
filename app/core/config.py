@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Dict
 import tomllib
 
+from app.core.browser import normalize_browser_fingerprint
 from app.core.logger import logger
 
 DEFAULT_CONFIG_FILE = Path(__file__).parent.parent.parent / "config.defaults.toml"
@@ -359,7 +360,10 @@ class Config:
         if "." in key:
             try:
                 section, attr = key.split(".", 1)
-                return self._config.get(section, {}).get(attr, default)
+                value = self._config.get(section, {}).get(attr, default)
+                if key == "proxy.browser":
+                    return normalize_browser_fingerprint(value)
+                return value
             except (ValueError, AttributeError):
                 return default
 

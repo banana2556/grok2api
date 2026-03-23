@@ -11,6 +11,7 @@ from typing import Optional, Dict
 from urllib import request as urllib_request
 from urllib.error import HTTPError, URLError
 
+from app.core.browser import normalize_browser_fingerprint
 from loguru import logger
 
 from .config import GROK_URL, get_timeout, get_proxy, get_flaresolverr_url
@@ -38,7 +39,7 @@ def _extract_browser_profile(user_agent: str) -> str:
     import re
     match = re.search(r"Chrome/(\d+)", user_agent)
     if match:
-        return f"chrome{match.group(1)}"
+        return normalize_browser_fingerprint(f"chrome{match.group(1)}")
     return "chrome120"
 
 
